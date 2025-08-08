@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        table {
+            border-collapse: collapse;
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        .email-wrapper {
+            width: 100%;
+            background-color: #f8f9fa;
+            padding: 20px 0;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            padding: 30px 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #007bff;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #007bff;
+            font-size: 28px;
+            margin: 0;
+            font-weight: 600;
+        }
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .otp-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .otp-code {
+            font-size: 28px;
+            font-weight: bold;
+            color: #007bff;
+            background: #f8f9fa;
+            padding: 20px 15px;
+            border-radius: 8px;
+            border: 2px dashed #007bff;
+            display: inline-block;
+            letter-spacing: 4px;
+            margin: 15px 0;
+            text-align: center;
+            width: auto;
+            max-width: 250px;
+        }
+        .otp-label {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .expiry {
+            text-align: center;
+            color: #dc3545;
+            font-weight: bold;
+            margin: 20px 0;
+            background: #fff5f5;
+            padding: 12px;
+            border-radius: 4px;
+            border-left: 4px solid #dc3545;
+            font-size: 14px;
+        }
+        .instructions {
+            background: #e7f3ff;
+            border-left: 4px solid #007bff;
+            color: #004085;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .instructions h3 {
+            margin-top: 0;
+            color: #004085;
+            font-size: 16px;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .warning h3 {
+            margin-top: 0;
+            color: #856404;
+            font-size: 16px;
+        }
+        .warning ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .warning li {
+            margin: 8px 0;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+            font-size: 13px;
+            color: #6c757d;
+            text-align: center;
+            line-height: 1.5;
+        }
+        .app-branding {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #6c757d;
+        }
+        @media (max-width: 600px) {
+            .email-wrapper {
+                padding: 10px 0;
+            }
+            .container {
+                margin: 0 10px;
+                padding: 20px 15px;
+                max-width: calc(100% - 20px);
+            }
+            .otp-code {
+                font-size: 24px;
+                padding: 15px 10px;
+                letter-spacing: 3px;
+                max-width: 200px;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="container">
+        <div class="header">
+            <h1>🔐 OTP Verification</h1>
+            {{if .AppName}}
+            <div class="app-branding">
+                <strong>{{.AppName}}</strong>
+            </div>
+            {{end}}
+        </div>
+        
+        <div class="greeting">
+            {{if .UserName}}
+            Hello <strong>{{.UserName}}</strong>,
+            {{else}}
+            Hello,
+            {{end}}
+        </div>
+        
+        <p>You have requested a One-Time Password (OTP) for verification. Please use the code below to complete your authentication:</p>
+        
+        <div class="otp-section">
+            <div class="otp-label">Your Verification Code</div>
+            <div class="otp-code">{{.OtpCode}}</div>
+        </div>
+        
+        <div class="instructions">
+            <h3>📋 How to use this code:</h3>
+            <ol>
+                <li>Go back to the application where you requested this code</li>
+                <li>Enter the verification code exactly as shown above</li>
+                <li>Complete your authentication process</li>
+            </ol>
+        </div>
+        
+        <div class="expiry">
+            ⏰ <strong>Important:</strong> This code expires at {{.ExpiresAt}}
+        </div>
+        
+        <div class="warning">
+            <h3>🛡️ Security Notice</h3>
+            <ul>
+                <li><strong>Keep this code private</strong> - Never share it with anyone</li>
+                <li><strong>Use it quickly</strong> - This code is only valid for a limited time</li>
+                <li><strong>Didn't request this?</strong> If you didn't request this code, please ignore this email and contact support if you're concerned</li>
+                <li><strong>One-time use only</strong> - This code can only be used once</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p><strong>This is an automated message.</strong> Please do not reply to this email.</p>
+            {{if .AppName}}
+            <p>If you have any questions or need assistance, please contact the {{.AppName}} support team.</p>
+            {{else}}
+            <p>If you have any questions or need assistance, please contact our support team.</p>
+            {{end}}
+            <p style="margin-top: 15px; font-size: 12px; color: #999;">
+                This email was sent because an OTP was requested for your account. 
+                If you did not make this request, please ignore this email.
+            </p>
+        </div>
+            </div>
+    </div>
+</body>
+</html>
