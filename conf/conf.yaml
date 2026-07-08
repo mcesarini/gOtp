@@ -1,15 +1,15 @@
-mailsenderaddress: manuel@**********.it
-mailsendername: mmanuel@**********.it
-mailhost: mail.***********.com
-mailport: 25
-mailUser: "************"
-mailPw : "*************"
+mailsenderaddress: manuel@manuelcesarini.it
+mailsendername: manuel@manuelcesarini.it
+mailhost: mail.smtp2go.com
+mailport: 2525
+mailUser: "manuelcesarini.it"
+mailPw : "wMth3Irl9JbZcurE"
 mailsubjectok: "Codice di verifica"
 host : localhost
 port: 8080
 seconds: 180
 codeLenght: 6
-appSecret:      "******OTP******"
+appSecret:      "AccentureOTPforDummies"
 hashIterations: 1
 hashMemory:     65536 #64 * 1024
 hashThreads:    4
@@ -17,3 +17,24 @@ hashKeyLen:     32
 htmlTemplate: "./conf/otp-email.html"
 applicationName: ""
 appUser : ""
+
+# FOR COMMIT
+#mailsenderaddress: manuel@**********.it
+#mailsendername: mmanuel@**********.it
+#mailhost: mail.***********.com
+#mailport: 25
+#mailUser: "************"
+#mailPw : "*************"
+#mailsubjectok: "Codice di verifica"
+#host : localhost
+#port: 8080
+#seconds: 180
+#codeLenght: 6
+#appSecret:      "******OTP******"
+#hashIterations: 1
+#hashMemory:     65536 #64 * 1024
+#hashThreads:    4
+#hashKeyLen:     32
+#htmlTemplate: "./conf/otp-email.html"
+#applicationName: ""
+#appUser : ""

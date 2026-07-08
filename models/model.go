@@ -1,5 +1,6 @@
 package models
 
+// ConfParams holds configuration parameters for the application, loaded from a YAML file.
 type ConfParams struct {
 	Mailsenderaddress string `yaml:"mailsenderaddress"`
 	Mailsendername    string `yaml:"mailsendername"`
@@ -22,33 +23,34 @@ type ConfParams struct {
 	AppUser           string `yaml:"appUser"`
 }
 
-// TOTPResponse is the structure for API responses
+// TOTPResponse is the structure for API responses when generating a Time-based One-Time Password (TOTP).
 type TOTPResponse struct {
 	Email     string `json:"email"`
 	ExpiresAt string `json:"expires_at"`
 }
 
-// TOTPVerifyRequest is the structure for verification requests
+// TOTPVerifyRequest is the structure for requests to verify a TOTP code.
 type TOTPVerifyRequest struct {
 	Email    string `json:"email"`
 	TOTPCode string `json:"totp_code"`
 }
 
-// TOTPVerifyResponse is the structure for verification responses
+// TOTPVerifyResponse is the structure for responses after verifying a TOTP code.
 type TOTPVerifyResponse struct {
 	Valid  bool   `json:"valid"`
 	Email  string `json:"email"`
 	Status string `json:"status"`
 }
 
-// ErrorResponse is the structure for API error responses
+// ErrorResponse is a general structure for API error responses.
 type ErrorResponse struct {
 	Error string `json:"error"`
 }
 
+// OtpTemplateData holds the data to be used when rendering an OTP email template.
 type OtpTemplateData struct {
 	OtpCode   string
 	ExpiresAt string
 	AppName   string
-	UserName  string // Additional field you might want
+	UserName  string // The name of the user, for personalized messages.
 }
